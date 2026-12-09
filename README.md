@@ -1,182 +1,97 @@
-# Mitra — AI Customer Support Dashboard
+# 🤝 Mitra — AI Customer Support Dashboard
 
-Mitra is an AI-powered customer support and troubleshooting dashboard that turns complex customer conversations into grounded answers and actionable agent insights. Customers get empathetic, step-by-step help informed by approved support guides, while agents can monitor live conversations, assess sentiment and urgency, review case summaries, and prepare safe escalations.
+\<p align="center">   \<strong>Smarter Support. Faster Resolutions. Better Customer Experiences.\</strong> \</p>
 
-**Project description:** Mitra combines a context-aware AI support assistant with a real-time agent workspace. It uses knowledge-grounded chat, conversation classification, severity scoring, live monitoring, and suggested resolution plans to help support teams resolve issues faster—while keeping refunds and other operational actions safely simulated.
+\<p align="center">   An AI-powered customer support platform that transforms customer conversations into intelligent, actionable insights. \</p>
 
-> **Demo status:** Chats, tickets, uploaded guides, and actions are stored in memory and reset when the backend restarts. Refunds and discounts are simulations only.
+---
 
-## Features
+## 🌟 Overview
 
-- Customer-facing support chat and live agent monitoring dashboard
-- Knowledge-grounded troubleshooting using built-in support articles and uploaded `.txt`/`.md` guides
-- Conversation classification for sentiment, intent, category, urgency, key entities, and severity
-- Case summaries, missing-information indicators, and suggested action plans
-- Optional Featherless AI integration for chat responses and generated action plans; local rules are used when no API key is configured
-- Live dashboard updates over WebSockets
-- Demo ticket queue and simulated ticket, refund-request, and discount actions
-- Basic redaction of common email, payment-card-like, password, and OTP patterns
-- Responsive React interface
+**Mitra** is an AI-powered customer support and troubleshooting platform designed to make customer service smarter, faster, and more efficient.
 
-## Tech stack
+It combines an intelligent, context-aware AI support assistant with a real-time agent dashboard to help customers resolve issues through empathetic, step-by-step guidance while empowering support teams with meaningful insights.
 
-- **Frontend:** React, Vite, CSS, Lucide React
-- **Backend:** Python, FastAPI, Pydantic, HTTPX, WebSockets
-- **AI inference:** Featherless AI API using the OpenAI-compatible chat-completions interface and a configurable hosted language model (default: `meta-llama/Meta-Llama-3.1-8B-Instruct`)
-- **Prompt engineering:** Separate assistant-persona, safety and knowledge-grounding, sentiment/intent classification, case-summary, and action-planning instructions
+Powered by knowledge-grounded AI, conversation intelligence, sentiment analysis, and automated case summarization, Mitra helps support agents understand customer needs, identify urgent issues, and recommend appropriate resolutions.
 
-## AI tools and prompt-engineering approach
+From understanding customer problems to preparing safe escalations, Mitra brings the entire support workflow into one intelligent workspace.
 
-- **Featherless AI API** sends grounded chat and action-plan requests to the configured hosted model. The API key remains on the backend.
-- **FastAPI and HTTPX** connect the dashboard backend to the model API; no LangChain or frontend AI SDK is required.
-- **Local rules fallback** keeps the demo usable when the API is not configured. If a configured Featherless request fails, the API health response and chat notice report that the response fell back to local rules.
-- **Persona prompt:** guides Mitra to be empathetic, concise, and clear, and to ask a clarifying question when needed.
-- **Grounding prompt:** supplies retrieved approved support articles and recent conversation context; instructs the model not to invent account, order, delivery, refund, or policy facts.
-- **Classifier prompt:** asks for evidence-based sentiment, intent, urgency, category, and entities for the agent dashboard.
-- **Summary and action-plan prompts:** distinguish confirmed information from hypotheses, surface missing details, and recommend safe next steps with human verification.
-- **Safety instructions:** prohibit asking for passwords, one-time codes, or full payment-card data, and state that demo refunds, tickets, and discounts are simulations.
+> **Our Vision:** Make customer support more human, intelligent, and efficient through AI.
 
-The prompts are maintained in the backend and are not exposed through a public prompt-inspection endpoint.
+## ✨ Key Features
 
-## Requirements
+- **🤖 AI-Powered Support Chat:** Provides empathetic, context-aware, step-by-step customer assistance.
+- **📚 Knowledge-Grounded Responses:** Uses approved support articles and uploaded `.txt` and `.md` guides to generate reliable answers.
+- **📊 Sentiment & Intent Analysis:** Identifies customer sentiment, intent, category, urgency, and key entities.
+- **🚨 Severity Scoring:** Helps agents prioritize critical customer issues.
+- **📝 Intelligent Case Summaries:** Generates conversation summaries, highlights missing information, and suggests next steps.
+- **⚡ Real-Time Agent Dashboard:** Monitors customer conversations and dashboard events through WebSockets.
+- **💡 AI-Generated Action Plans:** Recommends resolution strategies and safe escalation steps.
+- **🎫 Ticket & Action Management:** Demonstrates ticket creation, refund requests, and discount actions.
+- **🔐 Basic Data Redaction:** Detects common email, payment-card-like, password, and OTP patterns.
+- **📱 Responsive Interface:** Provides a clean and accessible experience across different screen sizes.
 
-- Python 3.10 or later
-- Node.js 18 or later and npm
-- Optional: a Featherless API key to enable external AI responses
+## 🧠 AI & Prompt Engineering
 
-## Run locally
+Mitra uses the **Featherless AI API** through an OpenAI-compatible chat-completions interface.
 
-Clone the repository and open two PowerShell terminals at the project root.
+Its AI workflow is designed around multiple specialized prompt instructions:
 
-### 1. Start the backend
+- **Assistant Persona:** Maintains an empathetic, concise, and customer-friendly communication style.
+- **Knowledge Grounding:** Uses approved support information and conversation history to generate relevant answers.
+- **Conversation Classification:** Identifies sentiment, intent, urgency, category, and relevant entities.
+- **Case Summarization:** Converts lengthy conversations into structured and understandable summaries.
+- **Action Planning:** Recommends safe, practical next steps while identifying missing information.
+- **Safety Instructions:** Prevents requests for passwords, OTPs, and complete payment-card information.
 
-In the first terminal:
+When an external AI key is unavailable, Mitra uses local rule-based responses to keep the demo functional.
 
-```powershell
-cd backend
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-Copy-Item .env.example .env
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
+## 🛠️ Technology Stack
 
-The backend starts in local-rules mode until you add a Featherless API key. To enable Featherless, stop the backend, open `backend/.env`, and set `AI_API_KEY` to your key. Restart the backend after changing environment settings.
+| Component         | Technologies                         |
+| ----------------- | ------------------------------------ |
+| Frontend          | React, Vite, CSS                     |
+| Backend           | Python, FastAPI                      |
+| Validation        | Pydantic                             |
+| API Communication | HTTPX                                |
+| Real-Time Updates | WebSockets                           |
+| AI Integration    | Featherless AI API                   |
+| AI Model          | Meta-Llama-3.1-8B-Instruct (default) |
+| Icons             | Lucide React                         |
 
-If PowerShell blocks virtual-environment activation, use its Python executable directly:
+## 🔄 How Mitra Works
 
-```powershell
-cd backend
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
+1. A customer submits a query through the AI support chat.
+2. Mitra retrieves relevant information from its approved knowledge base.
+3. The AI generates a context-aware response using conversation history.
+4. The conversation is classified based on sentiment, intent, and urgency.
+5. The agent dashboard receives live updates and displays case insights.
+6. Mitra generates a case summary and suggested resolution plan.
+7. Support agents can review and initiate simulated actions.
 
-Then add your key to `backend/.env` and restart Uvicorn to enable Featherless.
+## ⚙️ Demo Status & Limitations
 
-### 2. Start the frontend
+> **Note:** Mitra is currently a demonstration prototype.
 
-In the second terminal, from the project root:
+- Chats, tickets, uploaded guides, and actions are stored in memory and reset when the backend restarts.
+- Refunds and discounts are simulated and do not involve real financial transactions.
+- External AI responses require a valid Featherless API key.
+- Local rule-based responses are available when external AI is not configured.
+- No production authentication, persistent database, or audit logging is currently implemented.
 
-```powershell
-cd frontend
-npm ci
-npm run dev
-```
+## 👨‍💻 Project Goal
 
-Open <http://localhost:5173>.
+Mitra aims to bridge the gap between traditional customer support and intelligent AI-driven assistance.
 
-## Featherless configuration
+By combining conversational AI with real-time agent insights, the platform demonstrates how AI can help support teams reduce manual effort, understand customer concerns, and deliver better support experiences.
 
-The example configuration in `backend/.env.example` sets:
+---
 
-```dotenv
-AI_PROVIDER=featherless
-AI_API_BASE_URL=https://api.featherless.ai/v1
-AI_API_KEY=
-AI_MODEL=meta-llama/Meta-Llama-3.1-8B-Instruct
-```
+\<p align="center">
+&#x20; ⭐ \<strong>Enjoying Mitra?\</strong>\<br/>
+&#x20; If you find this project useful, consider giving the repository a star!
+\</p>
 
-Copy this file to `backend/.env` and add your API key to `AI_API_KEY`. Choose a model available to your Featherless account by changing `AI_MODEL` if needed. Keep the key in the backend environment only; never put it in frontend code or commit the `.env` file. The `.env` file is ignored by Git.
-
-Check the backend health endpoint at <http://127.0.0.1:8000/api/health>. It reports the configured provider and whether external AI credentials are present. If Featherless is unavailable or not configured, the application falls back to its local rules.
-
-## Deployment environment variables
-
-For the deployed Vercel frontend, configure these variables in the Vercel project settings, replacing the hostname if your Render service uses another URL:
-
-```dotenv
-VITE_API_BASE=https://mitra-ai-customer-support-dashboard.onrender.com
-VITE_WS_URL=wss://mitra-ai-customer-support-dashboard.onrender.com/ws/admin
-```
-
-Do not add a trailing slash to `VITE_API_BASE`. The frontend also removes trailing slashes automatically to avoid malformed `//api/...` requests.
-
-In Render, set `FRONTEND_ORIGINS` to include the exact deployed Vercel origin:
-
-```dotenv
-FRONTEND_ORIGINS=https://mitra-ai-customer-support-dashboard.vercel.app
-```
-
-The project production domain and its Vercel preview deployment URLs are allowed by the backend. Add any custom Vercel domain you use to `FRONTEND_ORIGINS` as well. Redeploy the frontend after changing Vercel variables and restart/redeploy the backend after changing Render variables.
-
-## API
-
-Interactive API documentation is available at <http://127.0.0.1:8000/docs>.
-
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/` | Service name and status |
-| GET | `/api/health` | Health and AI configuration status |
-| GET | `/api/knowledge` | List built-in and uploaded support articles |
-| POST | `/api/knowledge` | Add a support article |
-| DELETE | `/api/knowledge/{article_id}` | Remove an uploaded article |
-| GET | `/api/sessions` | List conversation summaries and transcripts |
-| POST | `/api/chat` | Send a chat message and receive a support response |
-| POST | `/api/sessions/{session_id}/action-plan` | Generate or refresh an action plan |
-| POST | `/api/actions` | Simulate a ticket, refund request, or discount |
-| GET | `/api/tickets` | List demo tickets |
-| GET | `/api/actions` | List simulated actions |
-| WebSocket | `/ws/admin` | Receive live dashboard events |
-
-Prompt templates are maintained inside the backend and are not exposed through a public prompt-inspection endpoint.
-
-## Run backend tests
-
-From the `backend` directory with its virtual environment activated:
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
-## Privacy and limitations
-
-- This is a prototype, not a production customer-support system. Do not enter real customer secrets or sensitive payment data.
-- Redaction uses basic patterns and is not comprehensive data-loss prevention.
-- Conversations, tickets, actions, and uploaded knowledge are held in memory and are lost when the backend restarts.
-- No authentication, authorization, persistent database, rate limiting, or production audit logging is included.
-- Demo actions do not move money, apply discounts, or contact external systems. A human must verify account-specific facts and any suggested action.
-
-## Project structure
-
-```text
-├── backend/
-│   ├── app/
-│   │   └── main.py
-│   ├── tests/
-│   │   └── test_main.py
-│   ├── .env.example
-│   └── requirements.txt
-├── docs/
-│   └── HACKATHON_CHECKLIST.md
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── theme.css
-│   │   └── ...
-│   ├── index.html
-│   └── package.json
-└── README.md
-```
+\<p align="center">
+&#x20; \<strong>Built with ❤️ using React, Python, FastAPI, and Featherless AI.\</strong>
+\</p>
