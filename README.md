@@ -1,97 +1,402 @@
-# 🤝 Mitra — AI Customer Support Dashboard
+# 🤝 MITRA — AI-Powered Customer Support Intelligence Platform
 
-\<p align="center">   \<strong>Smarter Support. Faster Resolutions. Better Customer Experiences.\</strong> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/AI-Powered-8B5CF6?style=for-the-badge&logo=openai&logoColor=white" />
+  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Featherless-AI-FFB347?style=for-the-badge" />
+</p>
 
-\<p align="center">   An AI-powered customer support platform that transforms customer conversations into intelligent, actionable insights. \</p>
+<p align="center">
+  <strong>Smarter Support. Faster Resolutions. More Human Experiences.</strong>
+</p>
+
+<p align="center">
+  An intelligent customer support ecosystem that transforms conversations into actionable insights, automates support workflows, and empowers agents with AI-driven decision-making.
+</p>
+
+<p align="center">
+  <a href="#-overview">Overview</a> •
+  <a href="#-key-capabilities">Features</a> •
+  <a href="#-system-architecture">Architecture</a> •
+  <a href="#-technology-stack">Tech Stack</a> •
+  <a href="#-getting-started">Installation</a>
+</p>
 
 ---
 
-## 🌟 Overview
+## 🚀 Overview
 
-**Mitra** is an AI-powered customer support and troubleshooting platform designed to make customer service smarter, faster, and more efficient.
+**Mitra** is an AI-powered customer support and troubleshooting platform built to redefine how businesses interact with their customers.
 
-It combines an intelligent, context-aware AI support assistant with a real-time agent dashboard to help customers resolve issues through empathetic, step-by-step guidance while empowering support teams with meaningful insights.
+Traditional customer support often involves repetitive queries, delayed resolutions, manual ticket handling, and disconnected workflows.
 
-Powered by knowledge-grounded AI, conversation intelligence, sentiment analysis, and automated case summarization, Mitra helps support agents understand customer needs, identify urgent issues, and recommend appropriate resolutions.
+Mitra addresses these challenges through an intelligent combination of:
 
-From understanding customer problems to preparing safe escalations, Mitra brings the entire support workflow into one intelligent workspace.
+- Conversational AI
+- Knowledge-grounded assistance
+- Customer sentiment intelligence
+- Automated case analysis
+- Real-time agent monitoring
+- AI-generated resolution strategies
 
-> **Our Vision:** Make customer support more human, intelligent, and efficient through AI.
+It provides two connected experiences:
 
-## ✨ Key Features
+**For Customers:** An intelligent AI assistant that understands problems and delivers empathetic, contextual, step-by-step solutions.
 
-- **🤖 AI-Powered Support Chat:** Provides empathetic, context-aware, step-by-step customer assistance.
-- **📚 Knowledge-Grounded Responses:** Uses approved support articles and uploaded `.txt` and `.md` guides to generate reliable answers.
-- **📊 Sentiment & Intent Analysis:** Identifies customer sentiment, intent, category, urgency, and key entities.
-- **🚨 Severity Scoring:** Helps agents prioritize critical customer issues.
-- **📝 Intelligent Case Summaries:** Generates conversation summaries, highlights missing information, and suggests next steps.
-- **⚡ Real-Time Agent Dashboard:** Monitors customer conversations and dashboard events through WebSockets.
-- **💡 AI-Generated Action Plans:** Recommends resolution strategies and safe escalation steps.
-- **🎫 Ticket & Action Management:** Demonstrates ticket creation, refund requests, and discount actions.
-- **🔐 Basic Data Redaction:** Detects common email, payment-card-like, password, and OTP patterns.
-- **📱 Responsive Interface:** Provides a clean and accessible experience across different screen sizes.
+**For Support Agents:** A centralized intelligence dashboard that transforms customer conversations into structured insights, urgency indicators, case summaries, and actionable recommendations.
 
-## 🧠 AI & Prompt Engineering
+> **Our Mission:** Turn every customer conversation into an opportunity for faster resolution, smarter decisions, and better experiences.
 
-Mitra uses the **Featherless AI API** through an OpenAI-compatible chat-completions interface.
+---
 
-Its AI workflow is designed around multiple specialized prompt instructions:
+## ✨ Key Capabilities
 
-- **Assistant Persona:** Maintains an empathetic, concise, and customer-friendly communication style.
-- **Knowledge Grounding:** Uses approved support information and conversation history to generate relevant answers.
-- **Conversation Classification:** Identifies sentiment, intent, urgency, category, and relevant entities.
-- **Case Summarization:** Converts lengthy conversations into structured and understandable summaries.
-- **Action Planning:** Recommends safe, practical next steps while identifying missing information.
-- **Safety Instructions:** Prevents requests for passwords, OTPs, and complete payment-card information.
+### 🤖 1. Intelligent AI Support Assistant
+- Context-aware conversational assistance.
+- Empathetic and customer-friendly responses.
+- Multi-turn conversation understanding.
+- Step-by-step troubleshooting guidance.
+- Conversation history awareness.
 
-When an external AI key is unavailable, Mitra uses local rule-based responses to keep the demo functional.
+### 📚 2. Knowledge-Grounded AI
+- Uses approved support documentation.
+- Supports uploaded `.txt` and `.md` knowledge guides.
+- Generates responses using relevant support information.
+- Reduces unsupported or irrelevant AI answers.
 
-## 🛠️ Technology Stack
+### 🧠 3. Conversation Intelligence
+Automatically analyzes conversations to identify:
 
-| Component         | Technologies                         |
-| ----------------- | ------------------------------------ |
-| Frontend          | React, Vite, CSS                     |
-| Backend           | Python, FastAPI                      |
-| Validation        | Pydantic                             |
-| API Communication | HTTPX                                |
-| Real-Time Updates | WebSockets                           |
-| AI Integration    | Featherless AI API                   |
-| AI Model          | Meta-Llama-3.1-8B-Instruct (default) |
-| Icons             | Lucide React                         |
+| Intelligence | Purpose |
+|---|---|
+| Sentiment Analysis | Understands customer emotions |
+| Intent Detection | Identifies what the customer needs |
+| Urgency Detection | Recognizes time-sensitive problems |
+| Category Classification | Groups related support issues |
+| Entity Extraction | Identifies important conversation details |
+
+### 🚨 4. Intelligent Severity Scoring
+- Evaluates customer issue severity.
+- Highlights potentially critical cases.
+- Helps agents prioritize important conversations.
+- Supports faster escalation decisions.
+
+### 📝 5. AI-Powered Case Summarization
+Transforms lengthy customer conversations into structured case insights:
+
+- Problem description
+- Customer concerns
+- Key conversation details
+- Missing information
+- Recommended next steps
+
+### 📡 6. Real-Time Agent Intelligence Dashboard
+- Live conversation monitoring.
+- WebSocket-powered dashboard updates.
+- Customer sentiment visibility.
+- Urgency and severity indicators.
+- Centralized support activity monitoring.
+
+### 💡 7. AI-Generated Action Plans
+Mitra assists support agents by recommending:
+- Troubleshooting procedures.
+- Appropriate resolution strategies.
+- Follow-up questions.
+- Escalation recommendations.
+- Safe customer support actions.
+
+### 🎫 8. Support Workflow Simulation
+Demonstrates common customer support operations:
+- Ticket creation.
+- Refund request handling.
+- Discount action simulation.
+- Agent-side action management.
+
+### 🔐 9. Privacy-Aware Data Redaction
+Detects common sensitive information patterns, including:
+- Email addresses.
+- Payment-card-like numbers.
+- Password-related patterns.
+- OTP-related patterns.
+
+---
+
+## 🖥️ Platform Experience
+
+Mitra brings customer assistance and agent intelligence together in one connected ecosystem.
+
+| Customer Experience | Agent Experience |
+|---|---|
+| AI-powered support chat | Real-time monitoring |
+| Contextual troubleshooting | Sentiment analysis |
+| Knowledge-based answers | Severity assessment |
+| Conversational assistance | Intelligent case summaries |
+| Guided problem resolution | AI-generated action plans |
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Customer] --> B[React Support Interface]
+    B --> C[FastAPI Backend]
+
+    C --> D[Conversation Manager]
+    D --> E[Knowledge Base]
+    D --> F[AI Intelligence Engine]
+
+    F --> G[Featherless AI API]
+    F --> H[Rule-Based Fallback]
+
+    C --> I[Sentiment & Intent Analysis]
+    C --> J[Severity Scoring]
+    C --> K[Case Summarization]
+
+    I --> L[Agent Intelligence Dashboard]
+    J --> L
+    K --> L
+
+    C --> M[WebSocket Events]
+    M --> L
+
+    L --> N[Agent Actions & Escalations]
+```
+
+---
 
 ## 🔄 How Mitra Works
 
-1. A customer submits a query through the AI support chat.
-2. Mitra retrieves relevant information from its approved knowledge base.
-3. The AI generates a context-aware response using conversation history.
-4. The conversation is classified based on sentiment, intent, and urgency.
-5. The agent dashboard receives live updates and displays case insights.
-6. Mitra generates a case summary and suggested resolution plan.
-7. Support agents can review and initiate simulated actions.
+```mermaid
+flowchart LR
+    A[Customer Query] --> B[Knowledge Retrieval]
+    B --> C[AI Response Generation]
+    C --> D[Conversation Analysis]
+    D --> E[Sentiment & Intent]
+    E --> F[Severity Assessment]
+    F --> G[Case Summary]
+    G --> H[Agent Dashboard]
+    H --> I[Resolution / Escalation]
+```
 
-## ⚙️ Demo Status & Limitations
+**The workflow:**
 
-> **Note:** Mitra is currently a demonstration prototype.
-
-- Chats, tickets, uploaded guides, and actions are stored in memory and reset when the backend restarts.
-- Refunds and discounts are simulated and do not involve real financial transactions.
-- External AI responses require a valid Featherless API key.
-- Local rule-based responses are available when external AI is not configured.
-- No production authentication, persistent database, or audit logging is currently implemented.
-
-## 👨‍💻 Project Goal
-
-Mitra aims to bridge the gap between traditional customer support and intelligent AI-driven assistance.
-
-By combining conversational AI with real-time agent insights, the platform demonstrates how AI can help support teams reduce manual effort, understand customer concerns, and deliver better support experiences.
+1. Customer submits a support query.
+2. Mitra identifies relevant information from its knowledge base.
+3. AI generates an empathetic and contextual response.
+4. Conversation intelligence analyzes sentiment, intent, and urgency.
+5. Severity scoring helps identify important cases.
+6. The agent dashboard receives real-time updates.
+7. AI generates case summaries and recommended actions.
+8. Support agents review and initiate appropriate simulated operations.
 
 ---
 
-\<p align="center">
-&#x20; ⭐ \<strong>Enjoying Mitra?\</strong>\<br/>
-&#x20; If you find this project useful, consider giving the repository a star!
-\</p>
+## 🧠 AI & Prompt Engineering
 
-\<p align="center">
-&#x20; \<strong>Built with ❤️ using React, Python, FastAPI, and Featherless AI.\</strong>
-\</p>
+Mitra integrates the **Featherless AI API** through an OpenAI-compatible chat-completions interface.
+
+**Default Model:** `Meta-Llama-3.1-8B-Instruct`
+
+The platform uses specialized prompt instructions for different AI responsibilities:
+
+| AI Module | Responsibility |
+|---|---|
+| Support Assistant | Customer-facing conversations |
+| Knowledge Grounding | Context-based answer generation |
+| Conversation Classifier | Sentiment and intent detection |
+| Case Summarizer | Structured case generation |
+| Action Planner | Resolution recommendations |
+| Safety Layer | Sensitive information protection |
+
+**Fallback Intelligence:** When an external AI API key is unavailable, local rule-based responses keep the demonstration functional.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, CSS |
+| Backend | Python, FastAPI |
+| Data Validation | Pydantic |
+| API Communication | HTTPX |
+| Real-Time Communication | WebSockets |
+| AI Integration | Featherless AI |
+| AI Model | Meta-Llama-3.1-8B-Instruct |
+| Icons | Lucide React |
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js and npm
+- Featherless AI API key (optional for external AI functionality)
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd YOUR_PROJECT_FOLDER
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+
+python -m venv venv
+```
+
+Activate the environment:
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the backend:
+
+```bash
+uvicorn main:app --reload
+```
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+
+npm install
+npm run dev
+```
+
+### 4. Configure AI Integration
+
+Create a `.env` file in the backend directory and configure your API key using the environment variable name expected by your application.
+
+Example:
+
+```env
+FEATHERLESS_API_KEY=your_api_key
+```
+
+**Note:** Never commit API keys or other secrets to GitHub.
+
+---
+
+## 🔒 Demo Status & Current Limitations
+
+Mitra is currently a functional demonstration prototype.
+
+| Component | Current Status |
+|---|---|
+| AI Support Chat | Implemented |
+| Knowledge Guide Upload | Implemented |
+| Sentiment & Intent Analysis | Implemented |
+| Severity Scoring | Implemented |
+| Case Summarization | Implemented |
+| WebSocket Dashboard Updates | Implemented |
+| Ticket & Action Simulation | Demonstration |
+| Persistent Database | Not implemented |
+| Production Authentication | Not implemented |
+| Audit Logging | Not implemented |
+
+**Important limitations:**
+- Application data is stored in memory and resets when the backend restarts.
+- Refund and discount operations are simulated.
+- External AI functionality requires a valid API key.
+- Rule-based fallback responses are available.
+- Production-grade authentication and persistent storage are not yet included.
+
+---
+
+## 🔮 Future Roadmap
+
+Mitra has the potential to evolve into a complete AI customer experience management platform.
+
+- [ ] Persistent database integration.
+- [ ] Secure agent authentication and role-based access.
+- [ ] Multilingual customer support.
+- [ ] Voice-based AI support assistant.
+- [ ] Advanced analytics and performance reports.
+- [ ] CRM and third-party ticketing integrations.
+- [ ] Human-in-the-loop AI approval workflows.
+- [ ] Advanced customer behavior and satisfaction analytics.
+
+---
+
+## 🎯 Project Impact
+
+Mitra demonstrates how modern AI can improve customer support operations by connecting conversational intelligence with actionable agent insights.
+
+**Key objectives:**
+
+- Reduce repetitive manual support work.
+- Improve customer query understanding.
+- Identify urgent issues more efficiently.
+- Generate structured and actionable case information.
+- Support better human-agent decision-making.
+- Deliver more consistent customer experiences.
+
+---
+## 👨‍💻 Authors & Contributors
+
+### 🚀 Mohammad Jubaid
+**Role: Frontend Developer**
+
+- Designed and developed the frontend of Mitra.
+- Built the user interface using React and Vite.
+- Developed responsive layouts and UI components.
+- Worked on styling, dashboard design, and user experience.
+- Integrated frontend components with backend APIs.
+
+**Profiles:**
+- [GitHub](https://github.com/mohammadjubaid76-collab)
+
+### ⚙️ Tanya Garg
+**Role: Backend Developer**
+
+- Developed the backend using Python and FastAPI.
+- Implemented API endpoints and backend logic.
+- Worked on AI integration using Featherless AI.
+- Implemented WebSocket-based real-time communication.
+- Worked on conversation processing and support workflows.
+
+**Profiles:**
+-[GitHub](https://github.com/Tanya-garg10)
+
+---
+
+<p align="center">
+  <strong>🤝 Built with ❤️ by Mohammad Jubaid & Tanya Garg</strong>
+</p>
+
+<p align="center">
+  <i>Combining intelligent AI with seamless user experiences.</i>
+</p>
+
+## 👨‍💻 Built With
+
+<p align="center">
+  <strong>React • Python • FastAPI • Featherless AI • WebSockets</strong>
+</p>
+
+<p align="center">
+  Built with ❤️ to make customer support smarter and more human.
+</p>
+
+<p align="center">
+  ⭐ If you find Mitra interesting, consider giving this repository a star!
+</p>
